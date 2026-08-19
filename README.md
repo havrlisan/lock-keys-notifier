@@ -28,7 +28,8 @@ Insert can show a single fixed label in a neutral color instead of ON/OFF:
 - Follows the system light/dark theme and accent color by default; any color is
   overridable with a hex value.
 - Optional fade animation and optional sound (system default or a custom WAV),
-  limitable to ON-only or OFF-only toggles, with separate ON/OFF WAVs.
+  limitable to ON-only or OFF-only toggles, with separate ON/OFF WAVs. Insert
+  has its own sound toggle and plays on every press.
 - Three layouts (Pill, Tile, Minimal); optional per-key icon glyph; editable
   ON/OFF labels and key names.
 - Insert can optionally show a single fixed label (e.g. "pressed") in neutral
@@ -59,7 +60,7 @@ All options are configured from the Windhawk settings UI. Highlights:
 | Colors | blank (theme) | Hex; blank follows system theme/accent |
 | Font | Segoe UI, 24px, Semibold | Family, size, weight (Thin–Black), italic |
 | Layout | `Pill` | Pill / Tile / Minimal; ON uses the system accent, OFF neutral |
-| Sound | None | None / System default / Custom WAV; play on any toggle, ON only, or OFF only; optional separate ON/OFF WAVs |
+| Sound | None | None / System default / Custom WAV; play on any toggle, ON only, or OFF only; optional separate ON/OFF WAVs. Insert has its own toggle and plays on every press |
 
 ## Notes & caveats
 
