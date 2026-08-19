@@ -29,7 +29,7 @@ Insert can show a single fixed label in a neutral color instead of ON/OFF:
   overridable with a hex value.
 - Optional fade animation and optional sound (system default or a custom WAV),
   limitable to ON-only or OFF-only toggles, with separate ON/OFF WAVs. Insert
-  has its own sound toggle and plays on every press.
+  has its own sound toggle, plays on every press, and always uses the base WAV.
 - Three layouts (Pill, Tile, Minimal); optional per-key icon glyph; editable
   ON/OFF labels and key names.
 - Insert can optionally show a single fixed label (e.g. "pressed") in neutral
@@ -60,7 +60,7 @@ All options are configured from the Windhawk settings UI. Highlights:
 | Colors | blank (theme) | Hex; blank follows system theme/accent |
 | Font | Segoe UI, 24px, Semibold | Family, size, weight (Thin–Black), italic |
 | Layout | `Pill` | Pill / Tile / Minimal; ON uses the system accent, OFF neutral |
-| Sound | None | None / System default / Custom WAV; play on any toggle, ON only, or OFF only; optional separate ON/OFF WAVs. Insert has its own toggle and plays on every press |
+| Sound | None | None / System default / Custom WAV; play on any toggle, ON only, or OFF only; optional separate ON/OFF WAVs. Insert has its own toggle, plays on every press, and always uses the base WAV |
 
 ## Notes & caveats
 
@@ -75,7 +75,11 @@ All options are configured from the Windhawk settings UI. Highlights:
   state. (Standalone tools like FluentFlyout share this exact limitation.)
 - Fullscreen exclusive applications (some games) may cover the topmost toast.
 - **Insert** reports the OS toggle bit, not any application's overtype mode,
-  which is application-specific. It is off by default.
+  which is application-specific. It is off by default. Because that bit says
+  nothing about state, Insert's sound ignores the ON/OFF trigger and the
+  per-state WAVs, using the base custom WAV.
+- A custom WAV path that doesn't exist or isn't a valid WAV plays nothing.
+- Suppressing the toast for fullscreen apps suppresses its sound too.
 - Runs in the 32-bit `windhawk.exe` tool-mod host (builds for both x86 and x86-64).
 
 ## License
